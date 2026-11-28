@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto,
+      'Noto Sans Telugu', 'Noto Sans Devanagari', sans-serif;
+    background-color: #f5f7fb;
+    color: #0f172a;
+  }
+}
+
+/* Custom keyframes for the pulsing mic ring. */
+@keyframes sunoza-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+.sunoza-pulse {
+  animation: sunoza-pulse 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes sunoza-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.sunoza-fade-up {
+  animation: sunoza-fade-up 0.4s ease-out both;
+}
+
+@keyframes sunoza-wave {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+.sunoza-wave-bar {
+  animation: sunoza-wave 0.9s ease-in-out infinite;
+}
+
+/* Smooth scrollbar hiding for the checklist. */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
